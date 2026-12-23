@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Inline code is allowed on purpose so the simulated attack can run. Nothing on this page can send data anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XSS demo: pretend shop</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<h1>XSS demo: pretend shop</h1>
+<p>You are Sam, a logged-in customer. The shop, the account and the attacker are all made up, and no data leaves this page.</p>
+
+<section class="shop">
+<h2>Demo Shop</h2>
+<p>Welcome back, Sam.</p>
+<p id="promo">Free delivery this week.</p>
+</section>
+
+<h2>Try it in order</h2>
+<ol>
+<li><a id="attack" href="?promo=attack">Click the attacker's link</a> ("20% off at Demo Shop!")</li>
+<li><a id="clean" href="./">Reload the shop normally</a></li>
+<li><button id="forgot" type="button">Attacker clicks "Forgot password"</button></li>
+</ol>
+<p id="reset-mail" role="status"></p>
+
+<section class="behind">
+<h2>Behind the scenes</h2>
+<p>A real victim would not see this part.</p>
+<dl>
+<dt>Attacker's code on the page now</dt><dd id="running"></dd>
+<dt>Email on Sam's account</dt><dd id="email"></dd>
+<dt>What the attacker has copied</dt><dd id="stolen"></dd>
+</dl>
+</section>
+
+<h2>The code hidden in the link</h2>
+<pre id="payload"></pre>
+<p><button id="restart" type="button">Start again</button></p>
+</body>
+</html>
