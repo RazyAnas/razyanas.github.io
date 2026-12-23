@@ -1,0 +1,8 @@
+:root { color-scheme: light dark; }
+body { font: 17px/1.55 system-ui, sans-serif; max-width: 44rem; margin: 2.5rem auto; padding: 0 1.2rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+nav a { margin-right: 1rem; }
+pre { overflow-x: auto; padding: .8rem 1rem; border: 1px solid #8886; border-radius: 6px; font-size: .85rem; }
+.box { padding: .9rem 1.1rem; margin: .8rem 0; border-radius: 6px; border: 2px solid #1a7f37; }
+.box.hacked { border-color: #cf222e; background: #cf222e; color: #fff; font-weight: 600; }
+li { overflow-wrap: anywhere; }

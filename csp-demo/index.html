@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSP before and after</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Content-Security-Policy, before and after</h1>
+<p>Both pages contain the same simulated injected code. It is harmless and only turns a box red. The second page adds a policy telling the browser to run scripts only from this site's own files.</p>
+<ul>
+<li><a href="before.html">Without CSP</a>: the injected code runs.</li>
+<li><a href="after.html">With CSP</a>: the browser blocks it.</li>
+</ul>
+</body>
+</html>

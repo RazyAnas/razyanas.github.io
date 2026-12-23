@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Without CSP</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js"></script>
+</head>
+<body>
+<nav><a href="./">Overview</a><a href="before.html">Without CSP</a><a href="after.html">With CSP</a></nav>
+<h1>Without CSP</h1>
+
+<h2>Site's own script</h2>
+<div class="box" id="own">Waiting for app.js</div>
+
+<h2>Simulated injected code</h2>
+<div class="box" id="one">1. Injected &lt;script&gt; tag: did not run.</div>
+<div class="box" id="two">2. Injected onerror handler: did not run.</div>
+
+<!-- Harmless stand-ins for code an attacker might inject. -->
+<script>
+  const one = document.getElementById("one");
+  one.className = "box hacked";
+  one.textContent = "1. Injected <script> tag: RAN.";
+</script>
+<img src="missing.png" alt="" hidden onerror="two.className='box hacked'; two.textContent='2. Injected onerror handler: RAN.'">
+
+<h2>What the browser blocked</h2>
+<ul id="log"></ul>
+
+<h2>Policy on this page</h2>
+<pre>None</pre>
+</body>
+</html>
